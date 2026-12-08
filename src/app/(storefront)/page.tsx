@@ -109,7 +109,7 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2">
             <div className="relative min-h-[280px]">
               <ProductImage
-                src="https://picsum.photos/seed/drift-essentials/1000/900"
+                src="/products/look-01.jpg"
                 alt="Essentials"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="absolute inset-0 h-full w-full"
@@ -178,13 +178,13 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <ProductImage
-              src="https://picsum.photos/seed/drift-story-1/600/800"
+              src="/products/look-03.jpg"
               alt="DRIFT community"
               sizes="25vw"
               className="aspect-[3/4] w-full rounded-xl"
             />
             <ProductImage
-              src="https://picsum.photos/seed/drift-story-2/600/800"
+              src="/products/look-09.jpg"
               alt="DRIFT community"
               sizes="25vw"
               className="mt-8 aspect-[3/4] w-full rounded-xl"

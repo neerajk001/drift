@@ -6,8 +6,30 @@ import type {
   Product,
 } from "./types";
 
-export const img = (seed: string, w = 800, h = 1000) =>
-  `https://picsum.photos/seed/${seed}/${w}/${h}`;
+const localImages: Record<string, string> = {
+  "drift-oversized-tee": "/products/look-01.jpg",
+  "drift-hoodie": "/products/look-05.jpg",
+  "drift-cargo": "/products/look-07.jpg",
+  "drift-jacket": "/products/look-09.jpg",
+  "drift-accessory": "/products/look-13.jpg",
+  "chaos-1": "/products/look-01.jpg", "chaos-2": "/products/look-02.jpg", "chaos-3": "/products/look-03.jpg", "chaos-4": "/products/look-04.jpg",
+  "broken-1": "/products/look-01.jpg", "broken-2": "/products/look-02.jpg", "broken-3": "/products/look-04.jpg",
+  "driftgraphic-1": "/products/look-03.jpg", "driftgraphic-2": "/products/look-01.jpg", "driftgraphic-3": "/products/look-02.jpg",
+  "norules-1": "/products/look-04.jpg", "norules-2": "/products/look-01.jpg",
+  "iconic-1": "/products/look-03.jpg", "iconic-2": "/products/look-04.jpg",
+  "timeless-1": "/products/look-04.jpg", "timeless-2": "/products/look-03.jpg",
+  "shadow-1": "/products/look-05.jpg", "shadow-2": "/products/look-06.jpg", "shadow-3": "/products/look-05.jpg",
+  "cargo-1": "/products/look-07.jpg", "cargo-2": "/products/look-08.jpg", "cargo-3": "/products/look-07.jpg",
+  "varsity-1": "/products/look-09.jpg", "varsity-2": "/products/look-10.jpg", "varsity-3": "/products/look-09.jpg",
+  "cap-1": "/products/look-13.jpg", "cap-2": "/products/look-14.jpg",
+  "tote-1": "/products/look-15.jpg", "tote-2": "/products/look-16.jpg",
+  "bomber-1": "/products/look-11.jpg", "bomber-2": "/products/look-12.jpg",
+  "shorts-1": "/products/look-07.jpg", "shorts-2": "/products/look-08.jpg",
+  "crew-1": "/products/look-05.jpg", "crew-2": "/products/look-06.jpg",
+  "drift-hero-1": "/drift-campaign.png", "drift-hero-2": "/products/look-05.jpg", "drift-hero-3": "/products/look-09.jpg",
+};
+
+export const img = (seed: string) => localImages[seed] ?? "/products/look-01.jpg";
 
 export const collections: Collection[] = [
   {

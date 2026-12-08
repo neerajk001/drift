@@ -107,7 +107,7 @@ export default function AdminLoginPage() {
 
       <div className="relative hidden lg:block">
         <ProductImage
-          src="https://picsum.photos/seed/drift-admin/1200/1600"
+          src="/products/look-05.jpg"
           alt="DRIFT"
           sizes="50vw"
           className="absolute inset-0 h-full w-full"

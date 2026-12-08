@@ -24,6 +24,7 @@ import { uid } from "./utils";
 
 const KEYS = {
   products: "drift.products",
+  productImageRevision: "drift.productImageRevision",
   cart: "drift.cart",
   wishlist: "drift.wishlist",
   orders: "drift.orders",
@@ -31,6 +32,8 @@ const KEYS = {
   user: "drift.user",
   admin: "drift.admin",
 };
+
+const PRODUCT_IMAGE_REVISION = 1;
 
 const ADMIN_EMAIL = "admin@drift.com";
 const ADMIN_PASSWORD = "admin123";
@@ -108,7 +111,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   // first paint so server and client markup match before persisted state loads.
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    setProducts(read(KEYS.products, seedProducts));
+    const savedProducts = read(KEYS.products, seedProducts);
+    const savedImageRevision = read(KEYS.productImageRevision, 0);
+    if (savedImageRevision < PRODUCT_IMAGE_REVISION) {
+      const seedImages = new Map(seedProducts.map((product) => [product.id, product.images]));
+      setProducts(
+        savedProducts.map((product) => {
+          const images = seedImages.get(product.id);
+          return images ? { ...product, images } : product;
+        }),
+      );
+      write(KEYS.productImageRevision, PRODUCT_IMAGE_REVISION);
+    } else {
+      setProducts(savedProducts);
+    }
     setCart(read(KEYS.cart, []));
     setWishlist(read(KEYS.wishlist, []));
     setOrders(read(KEYS.orders, seedOrders));
